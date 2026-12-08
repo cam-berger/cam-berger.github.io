@@ -847,11 +847,13 @@ html.page-project {
    bytes as cells. Fig. 1 (.fw--steps) is three steps of two drawings, each
    step under its number and one sentence (.fw__top): three columns on a wide
    screen, read down each, and a row of two per step below 900px. Fig. 2
-   (.fw--types) is six tiles in the reading column, one for each type of
-   firmware it has been proven on: three across where the figure is at least
-   560px wide, two where it is narrower. The figure is the container, because
-   the reading column is narrow beside the sidebar from 1024px. One guess is
-   followed in the accent (.fw-hot, .fw-wire--hot, .fw-bytes--hot);
+   (.fw--types) is seven tiles in the reading column, one for each type of
+   firmware it has been proven on: three across where the column is at least
+   560px wide, two where it is narrower. Its section is the container, because
+   the reading column is narrow beside the sidebar from 1024px. The figure
+   itself is the grid, so the caption is its last cell: beside the last tile
+   when that tile starts a row of three, under the tiles otherwise. One guess
+   is followed in the accent (.fw-hot, .fw-wire--hot, .fw-bytes--hot);
    in Fig. 2 the accent is the command on its way in, or the part the type is
    named for. Dashed (.fw-old) is what goes back.
    incoming/scripts/firmware_figure.py draws inside each svg; the words
@@ -874,9 +876,13 @@ html.page-project {
   .fw--steps .fw__top { grid-column: 1 / -1; grid-row: auto; }
   .fw--steps .fw__top ~ .fw__top { margin-top: clamp(14px, 2vw, 28px); }
 }
-.p-figure:has(> .fw--types) { container-type: inline-size; }
+.p-main section:has(> .fw--types) { container-type: inline-size; }
 .fw--types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@container (min-width: 560px) { .fw--types { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fw--types figcaption { grid-column: 1 / -1; margin-top: calc(18px - clamp(22px, 2.6vw, 36px)); }   /* 18px under the tiles, as under any figure */
+@container (min-width: 560px) {
+  .fw--types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fw--types .fw__p:nth-child(3n + 1) + figcaption { grid-column: 2 / -1; align-self: start; margin-top: 0; }
+}
 .fw--types .fw__p p { color: var(--s-text); font-variation-settings: 'opsz' 16, 'wght' 480; }   /* the label is the type's name, set like a stage's name in Fig. 1 */
 
 .fw-chip, .fw-plate { fill: var(--s-panel-2); }                              /* the device, the model, the driver */
@@ -1495,7 +1501,7 @@ html.page-project {
    after its tile arrives, and its lines draw themselves. Where tiles arrive
    together it is followed from one to the next, by --fig-wait: across the
    three stages of CIPHER's Fig. 1, through AI-Firmware's six drawings in the
-   order they happen, and along each row of its six types. */
+   order they happen, and along each row of its seven types. */
 @media (min-width: 720px) {
   .kg__s1 { --fig-wait: 900ms; }
   .kg__s2 { --fig-wait: 1300ms; }
