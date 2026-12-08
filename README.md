@@ -44,6 +44,7 @@ portfolio-site/
 │   │                       home.webp and page.webp are the old design’s paintings; no page uses them now
 │   ├── img/work/           Figures for the project pages
 │   ├── img/og.jpg          The 1200 × 630 preview image shown when someone shares a link
+│   ├── papers/             The two papers, as PDFs: CIPHER (I/ITSEC 2026) and GFM-Interp (XAI4Science workshop, NeurIPS 2026)
 │   └── cv.pdf              Your CV (see TODO.md before launch)
 ├── favicon.svg             The browser-tab icon
 ├── robots.txt              Tells search engines to stay out (until launch)
@@ -86,9 +87,11 @@ Classes and attributes you will meet most often:
 | `scheme-copper`, `scheme-sage`, `scheme-indigo`, `scheme-film`, `scheme-paper` | A project room’s colours and background. On `<html>` it colours the page; on any element it colours just that part (the doorway band uses the next room’s) |
 | `p-hero`, `p-body`, `p-end` | A project page’s hero (with its art), its reading plate, and the doorway to the next project |
 | `pull` | The large pull quote on a project page |
-| `p-panel` | A step of colour behind a block, such as “Why it matters” |
+| `p-panel` | A step of colour behind a block, such as “How it fits my work” |
 | `diagram`, `diagram__…` | A diagram drawn in HTML, which reflows on a phone |
 | `p-figure__mat` | The paper behind a figure that was drawn on white |
+| `kg`, `kg__…`, `kg-…` | CIPHER’s two figures: small drawings, each with a line of words under it. Fig. 1 sets standard retrieval beside the knowledge graph (two rows of three, or two columns on a phone); Fig. 2 is four tiles in the reading column (`p-figure--in`). `incoming/scripts/cipher_figure.py` draws inside each `<svg class="kg__svg">` and leaves the words alone, so change a label or caption in the page and a drawing in the script. They are drawings only: no real order, and nothing of Draper’s |
+| `fw`, `fw__…`, `fw-…` | AI-Firmware’s two figures, in the same tiles and labels as CIPHER’s (the two share those rules in `main.css`). Fig. 1 is three steps of two drawings, each step under its number and one sentence (`fw__top`): three columns on a wide screen, read down each, and a row of two per step below 900px. Each of its six tiles is labelled with the stage’s name over a one-line note (`p.fw__label`: a `<b>`, then a `<span>`). Fig. 2 (`fw--types`) is six tiles in the reading column, one for each type of firmware it has been proven on, labelled with the type’s name: three across where the figure is at least 560px wide, two where it is narrower (a container query on the figure, because the reading column is narrow beside the sidebar). `incoming/scripts/firmware_figure.py` draws inside each `<svg class="fw__svg">` and leaves the words alone. They are drawings only: a generic chip, bytes as cells, and nothing of Draper’s |
 | `hero__grid`, `hero__art`, `areas` | The home page’s opener: the name, the description, one drawing (which also hangs on the wall below) and the research interests |
 | `door`, `door__…` | The home page’s Work list: one full-width band per project, in that project’s scheme class and art, the whole band a link |
 | `wall__…`, `artwork` | The home page’s gallery wall |
@@ -146,7 +149,7 @@ Keep the punctuation around the span, such as the comma, the `·` or the full st
 
 ### 2. Links waiting on something: `data-todo="…"`
 
-A `data-todo` attribute is a note to you. It does nothing in the browser. The papers’ `PDF` and the GFM `code` links in the home page’s Writing list are spans like this:
+A `data-todo` attribute is a note to you. It does nothing in the browser. A link that is waiting on something is a span like this (none is left on the site: both papers and the GFM code are linked):
 
 ```html
 <span class="todo" data-todo="link the code once the repo is public">code</span>
@@ -158,7 +161,7 @@ Once the thing exists, replace the span with a real link. Give it an `aria-label
 <a href="https://github.com/cam-berger/REPO-NAME" aria-label="GFM-Interp code">code</a>
 ```
 
-Link a repository only once it is public. For a PDF you host yourself, put it in `assets/` (for example `assets/papers/`) and link it relatively: `assets/papers/…` from the home page, `../assets/papers/…` from a project page. The `repo`, `[workshop paper]` and `figures` placeholders in the GFM-Interp page’s facts work the same way.
+Link a repository only once it is public. A PDF you host yourself goes in `assets/papers/` and is linked relatively: `assets/papers/…` from the home page, `../assets/papers/…` from a project page. Both papers are there now, linked from the home page’s Writing list and from their project pages (the facts under the title, and the Publication note beside the text). In the Writing list a paper’s title is the link to its PDF, and `data-kind="PDF"` on that link prints the small “PDF” after the title. For GFM-Interp, link the camera-ready paper and the public repository, never the anonymized review package.
 
 On the AI-Firmware and CIPHER pages, add a figure or a new detail only once Draper has released it.
 
@@ -203,6 +206,7 @@ Update these parts:
 - **`width` and `height`**: the 800 file’s pixel size. They let the browser reserve the space before the image loads, so the page does not jump.
 - **`alt`**: what the picture shows, medium first (“Oil painting of…”, “Graphite drawing of…”). Leave the title out, because the caption carries it.
 - **The caption**: the title in `<em>`, then the year, then the medium and size in `<span class="medium">`.
+- **A note** (optional): one sentence about the work, in `<span class="note">` after the medium, the same on both pages. *Survivor* has one.
 - **The link and `data-vt`**: the link points at the work’s `id` on the 05 page, and `data-vt="art-<id>"` goes on the image in both places, so the work glides from the wall to its own wall when it is clicked.
 
 On the 05 page, the same work is a `<figure class="p-work" id="<id>">` with the same image, alt and caption. Works alternate left and right on their own.
@@ -253,7 +257,7 @@ python3 -m http.server 8000
 
 Then open **http://localhost:8000**, and press Ctrl+C in Terminal when you are done. Python’s server shows its own plain error for a missing address, so to see your 404 page, open http://localhost:8000/404.html directly. GitHub Pages will use yours automatically.
 
-**The transitions between pages** play in browsers that support cross-document view transitions, such as recent Chrome, Edge and Safari; elsewhere the page simply changes. They are switched off for anyone whose system asks for reduced motion.
+**The transitions between pages** play in browsers that support cross-document view transitions, such as recent Chrome, Edge and Safari; elsewhere the page simply changes. A project opens from the band you clicked (its door on the home page, or the doorway at the foot of the page before it), and its title and number glide into place; going home, the plate comes back down. The Drawing page keeps the plain rise, in and out. They are switched off for anyone whose system asks for reduced motion.
 
 **If a page looks unstyled or out of date** after you edit it, your browser kept an old copy. Reload with Cmd+Shift+R.
 
@@ -316,8 +320,8 @@ You can also edit on github.com. Open a file, click the pencil (Edit), make the 
 
 - [ ] **Fill every placeholder.** Work through [TODO.md](TODO.md), then confirm with `grep -rn 'todo' --include='*.html' . | grep -v _template`. What is left should be only HTML comments that mention todos, which you can delete at that point.
 - [ ] **Decide on the CV.** `assets/cv.pdf` is in place, but TODO.md lists what to check in it before it is public.
-- [ ] **Get Draper’s release for the CIPHER and AI-Firmware pages**, covering the text as it stands and anything you add to it. Keep the disclosure lines on both pages exactly as they are. The repository is public, so the release has to come before the push that publishes them, not only before launch day.
-- [ ] **Check that each Disclosure line is still true.** GFM-Interp’s says “Public. Code and figures open.”, so its repository and figures should be public and linked by then.
+- [ ] **Get Draper’s release for the CIPHER and AI-Firmware pages**, covering the text as it stands and anything you add to it. Keep the disclosure lines on both pages exactly as they are. The repository is public, so the release has to come before the push that publishes them, not only before launch day. The wording released on 28 October 2026 does not cover what the CIPHER page gained on 6 December 2026: the knowledge-graph text, its two drawn figures, and the project’s line on the home page. Nor does it cover the AI-Firmware page’s two drawn figures and their labels, added the same week (they show only the public tool).
+- [ ] **Check that each Disclosure line is still true.** GFM-Interp’s says “Public. Paper, code and figures open.”, and links the paper and the repository.
 - [ ] **Remove the `noindex` line** from `index.html` and the five project pages. It is the line marked `<!-- remove at launch -->`. Keep it on `404.html` and `work/_template.html`. `grep -rn 'noindex' --include='*.html' .` finds them.
 - [ ] **Replace `robots.txt`** with these three lines:
   ```

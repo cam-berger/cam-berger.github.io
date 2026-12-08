@@ -54,9 +54,8 @@
         <dl class="p-meta" data-reveal>
           <div><dt class="label">Years</dt><dd>2026 · Summer AI Safety Research Cohort</dd></div>
           <div><dt class="label">My role</dt><dd>Lead author, researcher, and engineer</dd></div>
-          <!-- no links here until the repo, paper and figures are public; the
-               submission is anonymous, so never link the anonymized review package -->
-          <div><dt class="label">Publication</dt><dd data-todo="link the repo, the camera-ready paper and the figures once they are public">XAI4Science workshop, NeurIPS 2026, to appear. Paper and code on release.</dd></div>
+          <!-- the camera-ready paper and the public repo; never the anonymized review package -->
+          <div><dt class="label">Publication</dt><dd><a href="../assets/papers/gfm-interp-neurips-2026.pdf">XAI4Science workshop, NeurIPS 2026 (PDF)</a> · <a href="https://github.com/cam-berger/gfm-circuit-discovery">Code</a></dd></div>
         </dl>
 
         <div class="p-columns">
@@ -98,18 +97,23 @@
           <!-- ===== Aside ===== -->
           <aside class="p-aside" aria-label="About this project">
             <section class="p-panel" data-reveal>
-              <h2>Why it matters</h2>
+              <h2>How it fits my work</h2>
               <p>A genomic sequence is a modality with no words in it. This work is an instrument for looking inside how a model learns and, thus, into how transformers represent structure.</p>
             </section>
 
             <section data-reveal>
+              <h2 class="label">Publication</h2>
+              <p>“<a href="../assets/papers/gfm-interp-neurips-2026.pdf">Mechanistic Discovery in a Genomic Foundation Model Reveals a Donor-Acceptor Computation</a>.” Cameron Berger, Padmaja Mohanty, Sri Bhanu Gundu, Jeyashree Krishnan, Ajay Mandyam Rangarajan. XAI4Science workshop, NeurIPS 2026.</p>
+            </section>
+
+            <section data-reveal>
               <h2 class="label">Tools</h2>
-              <p>Python, PyTorch, Hugging Face Transformers, NumPy, SciPy, scikit-learn, pyfaidx, Matplotlib. Model: SpliceBERT.1024nt. Data: GENCODE v50 on GRCh38. Compute: Google Colab.</p>
+              <p>Python, PyTorch, Hugging Face Transformers, NumPy, SciPy, scikit-learn, Matplotlib. Model: SpliceBERT.1024nt. Data: GENCODE v50 on GRCh38. Compute: Google Colab.</p>
             </section>
 
             <section data-reveal>
               <h2 class="label">Disclosure</h2>
-              <p>Public. Code and figures open.</p>
+              <p>Public. <a href="../assets/papers/gfm-interp-neurips-2026.pdf">Paper</a>, <a href="https://github.com/cam-berger/gfm-circuit-discovery">code</a> and figures open.</p>
             </section>
 
             <section data-reveal>
@@ -129,7 +133,7 @@
              with Fig. 1 (incoming/scripts/gfm_figure.py). -->
         <section class="p-findings" aria-labelledby="result">
           <h2 class="label" id="result" data-reveal>Result</h2>
-          <p class="pull" data-reveal>The model reconstructs splice sites from boundary content and a learned three-nucleotide positional wave, with no splice-specific training.</p>
+          <p class="pull" data-reveal>The model reconstructs splice sites from boundary content and a learned three-nucleotide positional wave, with no specific splice-specific training.</p>
 
           <ul class="p-stats" role="list">
             <li data-reveal>
@@ -215,8 +219,8 @@
         </figure>
 
         <section class="p-findings p-findings--next" aria-labelledby="next" data-reveal>
-          <h2 class="label" id="next">What broke, what’s next</h2>
-          <p>Some of what the model learned is not robust. Simple perturbations remove its confidence, and some well-known biology is only weakly encoded in training. That looks like shortcut learning rather than a robust representation, and it suggests that a better representation of genomic training data and architectures would be more robust. The period-three component is where I would start building that representation theory.</p>
+          <h2 class="label" id="next">Limits and what’s next</h2>
+          <p>Some of what the model learned is not robust. Simple perturbations remove its confidence, and some well-known biology is only weakly encoded in training. That looks like shortcut learning; this suggests that a better representation of genomic training data and architectures would be more robust. The period-three component is where I would start building that representation theory.</p>
         </section>
 
         <!-- gfm figure 2: start -->
@@ -250,7 +254,7 @@
             </section>
             <p class="sr-only">Four panels. A: shifting the period-3 component in a coding block lowers coupling from 0.757 to 0.614 unless the shift is a multiple of 3; in the upstream intron it stays near 0.755. B: restoring L3H1’s attention alone recovers 0.010 of the effect, its values alone 0.051, both together 0.365. C: faithfulness rises with the number of nodes kept and passes 90% at about 64 of 103. D: two singular components hold 96.0% of the period-3 component’s energy.</p>
           </div>
-          <figcaption>Fig. 2 · What the circuit depends on: the 3-nt register, both halves of L3H1, most of the measured nodes, and a clean period-3 wave.</figcaption>
+          <figcaption>Fig. 2 · The circuit depends on the 3-nt register, both halves of L3H1, most of the measured nodes, and a clean period-3 wave.</figcaption>
         </figure>
         <!-- gfm figure 2: end -->
       </div>

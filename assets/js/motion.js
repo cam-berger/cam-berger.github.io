@@ -17,6 +17,12 @@
       elements as it is revealed. Going back or forward, the page you leave
       sends its own data-vt-self elements (its title and number).
 
+      A room opens from the band you clicked (a door on the home page, or the
+      doorway at the foot of a room): where that band sat on screen is
+      remembered too, and the new page hands it to main.css as --vt-top and
+      --vt-bottom with data-vt-open on <html>, for as long as the transition
+      runs. The Drawing room keeps its own entrance and exit.
+
    Visitors whose system asks for reduced motion get neither part. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,6 +86,7 @@
   if (!('onpagereveal' in window)) return;   // no cross-document view transitions here
 
   var KEY = 'vt-names';
+  var BAND = 'vt-band';
 
   function clearNames() {
     document.querySelectorAll('[data-vt]').forEach(function (el) { el.style.viewTransitionName = ''; });
@@ -104,6 +111,44 @@
     } catch (err) { return []; }
   }
 
+  // Where the clicked band sits on screen, as shares of the viewport's height
+  // above it and below it. Nothing is kept for a link outside a band, for a
+  // band that is off screen, or for the Drawing room (scheme-paper).
+  function rememberBand(link) {
+    try {
+      sessionStorage.removeItem(BAND);
+      var band = link.closest('.door, .p-end');
+      if (!band || band.classList.contains('scheme-paper') || root.classList.contains('scheme-paper')) return;
+      var r = band.getBoundingClientRect();
+      var h = window.innerHeight;
+      var above = Math.max(0, r.top) / h;
+      var below = Math.max(0, h - r.bottom) / h;
+      if (!(h > 0) || above + below >= 1) return;
+      sessionStorage.setItem(BAND, JSON.stringify([above, below]));
+    } catch (err) {}
+  }
+  function recallBand() {
+    try {
+      var band = JSON.parse(sessionStorage.getItem(BAND) || 'null');
+      sessionStorage.removeItem(BAND);
+      var ok = Array.isArray(band) && band.length === 2 &&
+               band.every(function (n) { return typeof n === 'number' && n >= 0 && n < 1; });
+      return ok ? band : null;
+    } catch (err) { return null; }
+  }
+  function openFrom(band, transition) {
+    var share = function (n) { return (n * 100).toFixed(2) + '%'; };
+    var close = function () {
+      root.removeAttribute('data-vt-open');
+      root.style.removeProperty('--vt-top');
+      root.style.removeProperty('--vt-bottom');
+    };
+    root.style.setProperty('--vt-top', share(band[0]));
+    root.style.setProperty('--vt-bottom', share(band[1]));
+    root.setAttribute('data-vt-open', '');
+    transition.finished.then(close, close);
+  }
+
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var link = e.target.closest && e.target.closest('a[href]');
@@ -111,22 +156,26 @@
     clearNames();
     var item = link.closest('[data-vt-item]');
     remember(item ? nameAll(item.querySelectorAll('[data-vt]')) : []);
+    rememberBand(link);
   });
 
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition || !e.activation || e.activation.navigationType !== 'traverse') return;
     clearNames();
     remember(nameAll(document.querySelectorAll('[data-vt-self]')));
+    try { sessionStorage.removeItem(BAND); } catch (err) {}
   });
 
   window.addEventListener('pagereveal', function (e) {
     var names = recall();
+    var band = recallBand();
     clearNames();
     if (!e.viewTransition) return;
     names.forEach(function (n) {
       var el = document.querySelector('[data-vt="' + n + '"]');
       if (el) el.style.viewTransitionName = n;
     });
+    if (band && !root.classList.contains('scheme-paper')) openFrom(band, e.viewTransition);
     if (revealing) showWhatIsInView();
   });
 })();
