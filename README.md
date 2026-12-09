@@ -98,7 +98,7 @@ Classes and attributes you will meet most often:
 | `p-work` | One work on the 05 page |
 | `gfm`, `gfm__…`, `g-…` | GFM-Interp’s two figures, drawn from the paper’s data by `incoming/scripts/gfm_figure.py` (its numbers are in `incoming/data/gfm_figures.json`); change them there, not by hand |
 | `p-results`, `p-result`, `p-history`, `p-limits` | The chest X-ray page’s bands below the main text: one result per row, text and chart trading sides (`p-result--flip`), then From v1 to v2, with its changes three across and two short columns side by side |
-| `p-chart`, `hc__…`, `p-changes` | The chest X-ray page’s result charts (rows of HTML, written by `incoming/scripts/cxr_figures.py` from the project’s aggregate results) and its “From v1 to v2” list |
+| `p-chart`, `hc__…`, `p-changes` | The chest X-ray page’s result charts (rows of HTML, written by `incoming/scripts/cxr_figures.py` from the project’s aggregate results) and its “From v1 to v2” list. Each chart is a container: where it is narrower than 560px (on a phone, and beside its text in windows from 1024px to about 1170px), every label sits above its track |
 | `lyr--v2`, `v2-…` | The chest X-ray page’s v2 plate: the same made-up chest as v1’s, drawn by `incoming/scripts/v2_layer.py` |
 | `p-more`, `p-more__…` | Sections that open on a click (`<details>`), at the foot of the chest X-ray page: the v3 test, what changed in v2, and the v2 and v1 plates. Each row is its title (an `h3` inside the `summary`), a one-line hint (`small`) and a plus |
 | `p-findings`, `p-stats` | GFM-Interp’s result, after the two columns: the claim, three numbers with a sentence each, then the figure they come from |
