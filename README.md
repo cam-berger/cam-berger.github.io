@@ -63,7 +63,7 @@ portfolio-site/
 Every page has the same frame:
 
 1. **`<head>`**: the page title (`AI-Firmware · Cameron Berger`), a one-sentence description, the `noindex` tag, the link-preview (`og:`) tags, the Fraunces font, `main.css`, and `motion.js`.
-2. **Header**: your name and the nav (Work, Art, Writing, Contact, CV).
+2. **Header**: your name and the nav (Work, Art, Writing, Contact, CV). The home page leaves the name out, since its hero opens with it.
 3. **`<main>`**: the page itself.
 4. **Footer**: `Cameron Berger · 2026`. On a project page it sits inside the doorway band at the foot.
 
